@@ -1,0 +1,7 @@
+{
+  "chrome":   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "discord":  "C:\\Users\\%USERNAME%\\AppData\\Local\\Discord\\app\\Discord.exe",
+  "spotify":  "C:\\Users\\%USERNAME%\\AppData\\Roaming\\Spotify\\Spotify.exe",
+  "notepad":  "notepad.exe",
+  "explorer": "explorer.exe"
+}

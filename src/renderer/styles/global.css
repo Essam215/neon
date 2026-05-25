@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Brand Animations & Styles for NEON */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar — ultra-thin cyan styling */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(13, 17, 23, 0.5);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 245, 255, 0.2);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 245, 255, 0.1);
+  transition: all 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 245, 255, 0.5);
+  box-shadow: 0 0 8px rgba(0, 245, 255, 0.5);
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(5, 8, 16, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 245, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(13, 17, 23, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 245, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(13, 17, 23, 0.85);
+  border-color: rgba(0, 245, 255, 0.25);
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Neon Glows */
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.6), 0 0 20px rgba(0, 245, 255, 0.2);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 10px rgba(123, 47, 255, 0.6), 0 0 20px rgba(123, 47, 255, 0.2);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.25), inset 0 0 15px rgba(0, 245, 255, 0.05);
+}
+
+.glow-purple {
+  box-shadow: 0 0 15px rgba(123, 47, 255, 0.25), inset 0 0 15px rgba(123, 47, 255, 0.05);
+}
+
+/* Custom Frameless Drag & No-drag regions */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag-region {
+  -webkit-app-region: no-drag;
+}
+
+/* Keyframes for futuristic UI */
+@keyframes orb-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.4), inset 0 0 15px rgba(0, 245, 255, 0.2);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px rgba(0, 245, 255, 0.7), inset 0 0 25px rgba(0, 245, 255, 0.4);
+  }
+}
+
+@keyframes orb-listening {
+  0%, 100% {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(123, 47, 255, 0.5), inset 0 0 20px rgba(123, 47, 255, 0.3);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 45px rgba(123, 47, 255, 0.9), inset 0 0 30px rgba(123, 47, 255, 0.5);
+  }
+}
+
+@keyframes orb-thinking {
+  0% {
+    transform: rotate(0deg) scale(1);
+    box-shadow: 0 0 20px rgba(0, 128, 255, 0.4);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.05);
+    box-shadow: 0 0 35px rgba(123, 47, 255, 0.6);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    box-shadow: 0 0 20px rgba(0, 128, 255, 0.4);
+  }
+}
+
+.animate-orb-idle {
+  animation: orb-pulse 4s infinite ease-in-out;
+}
+
+.animate-orb-listening {
+  animation: orb-listening 1.5s infinite ease-in-out;
+}
+
+.animate-orb-thinking {
+  animation: orb-thinking 2s infinite linear;
+}
+
+/* Audio wave bar animation */
+@keyframes wave-bounce {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-wave-bar {
+  animation: wave-bounce 1s infinite ease-in-out;
+  transform-origin: bottom;
+}
+
+.voice-wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.voice-wave-bar:nth-child(3) { animation-delay: 0.3s; }
+.voice-wave-bar:nth-child(4) { animation-delay: 0.45s; }
+.voice-wave-bar:nth-child(5) { animation-delay: 0.6s; }
+
+/* Selection style */
+::selection {
+  background: rgba(0, 245, 255, 0.2);
+  color: #ffffff;
+}
